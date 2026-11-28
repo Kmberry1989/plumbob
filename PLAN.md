@@ -86,3 +86,18 @@ Fix = new appended patch script `hk-v58-patch` (no bundle edits):
   toggles the Pet Collection panel back. The old v52 panel stays hidden
   (superseded by v53).
 - FABs (tint/presets/pets) stay visible — they are the way back in.
+
+## v59 FAB cleanup (2026-11-28, Kyle: yes to cleaning up the overlapping buttons)
+
+Root cause: v55 injectFAB and v56 updateFABV56 both created a button with
+id "hk-tint-fab" at right:20px. The v56 one (52px, opens Material Variants,
+restyled to sparkle by v57) sat hidden under the v55 one (48px, opens Color
+Tint); the Presets button crowded them at right:80px. Two buttons shared one
+id, so getElementById only ever found the first.
+
+Fix = new appended patch script `hk-v59-patch` (runs at 2.5s + 5s, idempotent):
+identifies the two duplicate-id buttons by icon/DOM order, then gives each
+tool its own id, icon and slot — Tint (palette) right:20px, Variants
+(sparkle) right:80px, Presets (box) right:140px, all 48x48 with 12px gaps.
+Each keeps its original toggle behaviour; the Presets button is only moved.
+Keyboard T still toggles the Variants panel (pre-existing v56/v57 behaviour).

@@ -12,6 +12,11 @@ Play it: https://kmberry1989.github.io/plumbob/
 - `plumbob-v54-original.html` — the v54 export this was built from, untouched
 - `PLAN.md` — what was fixed in v55 and the build-on plan
 
+## v59 FAB cleanup (2026-11-28)
+
+The bottom-right buttons no longer stack on top of each other: Tint, Material
+Variants, and Presets each have their own button in a row, 12px apart.
+
 ## v58 quiet start (2026-11-28)
 
 Nothing pops up when the game loads anymore: the "Fixed & Enhanced!" banner
