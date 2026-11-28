@@ -12,6 +12,11 @@ Play it: https://kmberry1989.github.io/plumbob/
 - `plumbob-v54-original.html` — the v54 export this was built from, untouched
 - `PLAN.md` — what was fixed in v55 and the build-on plan
 
+## v60 FABs above the footer (2026-11-28)
+
+The buttons now sit just above the footer bar instead of covering its Clear
+Lot and Live buttons, and the old Pets panel is hidden for good.
+
 ## v59 FAB cleanup (2026-11-28)
 
 The bottom-right buttons no longer stack on top of each other: Tint, Material

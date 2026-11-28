@@ -101,3 +101,18 @@ tool its own id, icon and slot — Tint (palette) right:20px, Variants
 (sparkle) right:80px, Presets (box) right:140px, all 48x48 with 12px gaps.
 Each keeps its original toggle behaviour; the Presets button is only moved.
 Keyboard T still toggles the Variants panel (pre-existing v56/v57 behaviour).
+
+## v60 FABs above footer (2026-11-28, same cleanup, fixing what the v59 check caught)
+
+The v59 live check found two things v59 missed:
+- The footer is 68px tall (Sim chips, Clear Lot, Live button) and the FABs at
+  bottom:20px sat inside it, covering Clear Lot / the Live button. All four
+  FABs now sit just above the footer at bottom:88px.
+- The old v52 Pets panel flashed back: v52 has a 1s interval that sets its
+  display to block whenever pets exist, racing v58's hide loop. v60 injects
+  `#hk-pet-panel{display:none !important}` so it stays hidden for good (the
+  v53 Pet Collection panel is the live one).
+- What v59 DID get right: three separate buttons, each opening its own panel
+  (Tint -> Color Tint System V5.7, sparkle -> Material Variants V5.7,
+  box -> Material Presets V5.7). The "Build + Lots" card is the app's own
+  right-sidebar help, not a popup — left alone.
