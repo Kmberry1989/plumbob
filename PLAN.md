@@ -116,3 +116,21 @@ The v59 live check found two things v59 missed:
   (Tint -> Color Tint System V5.7, sparkle -> Material Variants V5.7,
   box -> Material Presets V5.7). The "Build + Lots" card is the app's own
   right-sidebar help, not a popup — left alone.
+
+## v61 one live button per tool (2026-11-28, same cleanup, fixing what the v60 check caught)
+
+The v60 live check's clean retest (after a reload) confirmed: quiet load, and
+all four buttons open the right panel. But it also caught a leftover the
+earlier checks missed:
+- The file's static HTML snapshot already holds TWO hk-tint-fab buttons and
+  v55 adds a third. v59 renamed two; the leftover static palette button is
+  dead (its JS onclick was never serialized) and still sat at bottom:20px on
+  the footer, covering the Live button. v61 removes every extra tint button,
+  keeping the one live button v59 rewired. It runs late (6s/9s) so it never
+  fights the v55-v59 creation chain.
+- The Pet Collection panel opens at bottom:20px and covers its own paw button,
+  which has no close X, so it can't be toggled shut. The panel now opens at
+  bottom:150px, leaving the paw button visible and clickable.
+- Note for future checks: the cloud browser reuses tabs across tasks, so a
+  check's first load can inherit open panels from the previous check. Judge
+  the quiet load only after a fresh reload with nothing open.

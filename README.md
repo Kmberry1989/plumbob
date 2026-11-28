@@ -12,6 +12,12 @@ Play it: https://kmberry1989.github.io/plumbob/
 - `plumbob-v54-original.html` — the v54 export this was built from, untouched
 - `PLAN.md` — what was fixed in v55 and the build-on plan
 
+## v61 one live button per tool (2026-11-28)
+
+Removed a dead duplicate palette button that was still sitting on the footer
+covering the Live button, and the Pet Collection panel now opens above its
+paw button so you can tap the paw again to close it.
+
 ## v60 FABs above the footer (2026-11-28)
 
 The buttons now sit just above the footer bar instead of covering its Clear
