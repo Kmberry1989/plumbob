@@ -12,6 +12,14 @@ Play it: https://kmberry1989.github.io/plumbob/
 - `plumbob-v54-original.html` — the v54 export this was built from, untouched
 - `PLAN.md` — what was fixed in v55 and the build-on plan
 
+## v58 quiet start (2026-11-28)
+
+Nothing pops up when the game loads anymore: the "Fixed & Enhanced!" banner
+is auto-dismissed, the Color Tint / Material Variants / Presets panels no
+longer auto-open, and the pet panels start hidden behind a green Pets button
+(bottom-left). The tools are still there — open them from the floating
+buttons (bottom-right) or with T / P on a keyboard.
+
 ## v55 fixes (2026-11-28)
 
 1. **Room 1 door** — the 8×8m starting room had no door. The south wall now

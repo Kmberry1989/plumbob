@@ -65,3 +65,24 @@ Original (untouched): `~/workspace/user/files/Pasted_text.txt`
   React re-renders on load, so live state is what counts, not the snapshot text.
 - Money: starting furniture is free (preset-style). Deducting furniture cost
   would change the economy — ask first.
+
+## v58 quiet start (2026-11-28, Kyle: "Remove all the random things that pop up at the beginning")
+
+Start-up popup inventory (all timed, no user action):
+- React banner "Fixed & Enhanced!" (on load, until Got it)
+- Pet Collection V5.7 panel (~1s, always visible, covered the Rooms card)
+- Old v52 Pets panel (~1.5s, shows at 3s when pets exist)
+- Material Variants panel (auto-open ~2.5s)
+- Presets panel (auto-open ~3.2s)
+- Color Tint panel (auto-open ~3.5s)
+- NOT at load: the "Camera Move Tool" toast (only when a build tool is unselected)
+
+Fix = new appended patch script `hk-v58-patch` (no bundle edits):
+- Banner dismissed via its own Got it button (poll + click).
+- The three panels' createUI calls are gated for the first 10s unless they
+  follow a tap/keypress, so the auto-opens are skipped but FAB taps and
+  keyboard T/P still open them.
+- Both pet panels hidden on load; a single green Pets FAB (bottom-left)
+  toggles the Pet Collection panel back. The old v52 panel stays hidden
+  (superseded by v53).
+- FABs (tint/presets/pets) stay visible — they are the way back in.
