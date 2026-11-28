@@ -12,6 +12,11 @@ Play it: https://kmberry1989.github.io/plumbob/
 - `plumbob-v54-original.html` — the v54 export this was built from, untouched
 - `PLAN.md` — what was fixed in v55 and the build-on plan
 
+## v62 paw beside the sidebar (2026-11-28)
+
+On desktop the Pets button sits just right of the sidebar instead of covering
+its lower rows. On phones (no sidebar) it stays at the left edge.
+
 ## v61 one live button per tool (2026-11-28)
 
 Removed a dead duplicate palette button that was still sitting on the footer

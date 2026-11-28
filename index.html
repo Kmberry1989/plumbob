@@ -1,4 +1,4 @@
-<html lang="en"><!-- Plumbob v61: v55 fixes + quiet start + one live button per tool, pet panel above its button --><style>* { -webkit-text-size-adjust: 91% !important; }</style><head><style>
+<html lang="en"><!-- Plumbob v62: v55 fixes + quiet start + paw beside the sidebar on desktop --><style>* { -webkit-text-size-adjust: 91% !important; }</style><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -5950,6 +5950,42 @@ console.log('V5.11 FAB dedup loading');
   setTimeout(cleanup, 9000);
 })();
 </script>
+<script id="hk-v62-patch">
+// PLUMBOB v62: paw button sits right of the sidebar on desktop.
+// The left sidebar is 300px wide (hidden below the md breakpoint, so phones
+// have no sidebar). The paw at left:20px overlapped its lower Rooms rows.
+// The paw now sits 20px right of the sidebar's real right edge when the
+// sidebar is visible, and stays at left:20px when it is not. The Pet
+// Collection panel moves with the button so they stay together. Re-checked
+// on a timer and on resize, so rotating or resizing the window keeps it right.
+console.log('V5.12 paw beside sidebar loading');
+(function(){
+  function sidebarRight(){
+    var asides = document.querySelectorAll('aside');
+    for(var i=0;i<asides.length;i++){
+      var r = asides[i].getBoundingClientRect();
+      if(r.width > 0 && r.left <= 1) return r.right;
+    }
+    return 0;
+  }
+  function place(){
+    var fab = document.getElementById('hk-pets-fab');
+    if(!fab) return;
+    var right = sidebarRight();
+    var left = right > 0 ? Math.round(right) + 20 : 20;
+    fab.style.left = left + 'px';
+    var panel = document.getElementById('hk-pet-panel-v53');
+    if(panel) panel.style.left = left + 'px';
+  }
+  var start = Date.now();
+  var timer = setInterval(function(){
+    place();
+    if(Date.now() - start > 12000) clearInterval(timer);
+  }, 500);
+  window.addEventListener('resize', place);
+})();
+</script>
+
 
 
 

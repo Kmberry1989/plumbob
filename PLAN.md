@@ -134,3 +134,12 @@ earlier checks missed:
 - Note for future checks: the cloud browser reuses tabs across tasks, so a
   check's first load can inherit open panels from the previous check. Judge
   the quiet load only after a fresh reload with nothing open.
+
+## v62 paw beside the sidebar (2026-11-28, Kyle: "Move the paw right of the sidebar")
+
+The left sidebar is 300px wide and `hidden md:flex` (gone below 768px, so
+phones have no sidebar). The paw at left:20px overlapped its lower Rooms
+rows on desktop. v62 measures the sidebar's real right edge and puts the paw
+20px to its right when the sidebar is visible, left:20px when it is not, and
+moves the Pet Collection panel with the button so they stay together.
+Re-checked on a timer and on resize.
