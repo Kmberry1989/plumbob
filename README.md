@@ -1,0 +1,31 @@
+# Plumbob
+
+Sims-style builder game — React + Three.js r171. Build walls, floors, doors and
+windows, furnish rooms, create Sims, adopt pets, and play in Live mode.
+Lots: Home, Restaurant, Mall, Park, Vet.
+
+Play it: https://kmberry1989.github.io/plumbob/
+
+## Files
+
+- `index.html` — the playable game (single self-contained file)
+- `plumbob-v54-original.html` — the v54 export this was built from, untouched
+- `PLAN.md` — what was fixed in v55 and the build-on plan
+
+## v55 fixes (2026-11-28)
+
+1. **Room 1 door** — the 8×8m starting room had no door. The south wall now
+   has a 1m door in the centre, so the Rooms panel shows "Door" and Sims can
+   get in and out.
+2. **Pet count sync** — the game has Mochi (cat) and Biscuit (dog), but the
+   Pet Collection V5.7 panel read a separate list that started empty and
+   showed 0 pets / "No pets yet". It is now seeded with Mochi + Biscuit.
+3. **Furnish Room 1** — added dining table + 2 chairs, fridge, desk, litter
+   box, food bowls and a plant (14 objects total, no overlaps, door path clear).
+
+## Building on this
+
+New features go in a new patch script (`hk-v58-patch`, …) appended before
+`</body>`, in the v52–v57 style — don't rewrite the minified bundle.
+Only touch the bundle for default-lot data (walls, objects, Sims, pets).
+See `PLAN.md` for the next steps.

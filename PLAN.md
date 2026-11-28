@@ -1,0 +1,67 @@
+# Plumbob — build-on plan
+
+Source: the user's pasted export (Plumbob, Sims-style builder, React + Three.js r171,
+v54-patched, patches v52–v57 appended as classic scripts on top of the minified bundle).
+Working copy: `~/workspace/plumbob/plumbob-v55-fixed.html`
+Original (untouched): `~/workspace/user/files/Pasted_text.txt`
+
+## v55 fixes (applied 2026-11-28, in the working copy only)
+
+1. **Room 1 door** — default lot is an 8×8m square (walls −4..4) with no door.
+   Split the south wall (z=4) into two wall segments (4→0.5 and −0.5→−4) plus a
+   1m `type:"door"` segment (0.5→−0.5) at the centre. Grounded in the code:
+   room detection counts a door segment on the room boundary as `hasDoor`,
+   the navmesh builder skips `type:"door"` segments, and the renderer draws
+   two door panels for a door segment. Door corridor (x −1..1, z 2..4) kept clear.
+2. **Pet count sync** — React state has Mochi (cat) + Biscuit (dog), but the
+   V5.7 Pet Collection panel reads `window.hkPets`, which v52 initialised to `[]`,
+   so it showed 0 / "No pets yet". Seeded `window.hkPets` in the v53 patch via
+   `hkCreateCustomPet('cat','tabby','#f5e6d3','Mochi')` and
+   `hkCreateCustomPet('dog','labrador','#c49a6c','Biscuit')` — the exact shape
+   the v53 panel renders (species, breedName, trait, state, habitat, needs).
+   Note: a preset household also has a third cat, Sesame — deliberately NOT
+   seeded, because Sesame is not in the live household.
+3. **Furnish Room 1** — starting lot had 6 objects (sofa, TV, bed, cat tower,
+   dog bed, phone). Added 8, verified zero footprint overlaps against the
+   catalog sizes, door corridor clear: dining table + 2 chairs, fridge, desk,
+   litter box, food bowls, plant. Total 14 objects. Money left at $20,000
+   (starting-lot furniture is not deducted, same as the original 6 objects).
+
+## How to keep building on this (do NOT rewrite from scratch)
+
+- The game is a minified React bundle + appended patch scripts. Edit by
+  surgical string replacement on unique anchors (each anchor verified to
+  occur exactly once), never by hand-editing minified code blind.
+- New features go in a NEW patch script (`hk-v58-patch`, etc.) appended before
+  `</body>`, in the v52–v57 style — that keeps the bundle intact and the
+  change reviewable. Only touch the bundle for default-lot data (walls,
+  objects, Sims, pets, money).
+- After every change: upload, open live in a browser, check the Rooms panel,
+  pet count, and footer wall/object counts. A served file is not proof —
+  the live interaction is.
+
+## Next steps, in order (pick one per round)
+
+1. **Permanent home** — the remote-storage link expires (Nov 30, 2026 ~02:26 EST).
+   Put the file in a repo + GitHub Pages, or a Muse web artifact, so the link
+   stops expiring. Keep `Pasted_text.txt` as the v54 original.
+2. **Live-mode door test** — Sims walk through the new door in Live mode;
+   confirm no "Blocked doorway!" flag and the navmesh count changes.
+3. **Save/Load round-trip** — Save exports JSON (walls/objects/pets/money);
+   confirm the door + 14 objects + 2 pets survive a Load, and that the
+   pet panel still says 2 after a Load (it re-seeds only when `hkPets` is empty).
+4. **Second room** — split Room 1 with an interior wall + door into
+   bedroom / living room; rooms then get separate moodlets.
+5. **Create Sim + Live needs** — Sims currently idle; wire Live-mode needs
+   (hunger → fridge/dining table, fun → TV, energy → bed) to the new furniture.
+6. **Lots** — Restaurant / Mall / Park / Vet lots exist as presets; make the
+   Map travel actually switch the lot instead of only the Home lot being live.
+
+## Known quirks (do not "fix" without Kyle's tap)
+
+- The v52 `hkCreatePet(type, name)` signature and the v53 `hkCreateCustomPet`
+  signature disagree; the old pet panel's Adopt button calls the old shape.
+- The trailing DOM in the file is a serialized snapshot (pet count 0, "No door");
+  React re-renders on load, so live state is what counts, not the snapshot text.
+- Money: starting furniture is free (preset-style). Deducting furniture cost
+  would change the economy — ask first.
